@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products — Accra Phone Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+    <header class="bg-white shadow-sm">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex items-center justify-between py-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <!-- <img src="https://images.unsplash.com/photo-1510557880182-3be3c7c5d1c3?q=80&w=64&auto=format&fit=crop&ixlib=rb-4.0.3&s=0c3b1d6ecb7b3de02e0f3c5f6e0a2a2a" alt="logo" class="h-8 w-8 rounded-md object-cover"/> -->
+            <span class="text-lg font-bold">Accra Phone Hub</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="text-gray-700 hover:text-brand">Home</a>
+            <a href="products.html" class="text-gray-700 hover:text-brand">Products</a>
+            <a href="about.html" class="text-gray-700 hover:text-brand">About</a>
+            <a href="contact.html" class="text-gray-700 hover:text-brand">Contact</a>
+          </nav>
+          <div class="md:hidden">
+            <button id="mobile-menu-button" class="p-2 rounded-md text-gray-600 hover:bg-gray-100">
+              <svg id="menu-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <svg id="menu-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="hidden md:flex items-center gap-4">
+            <button id="cart-button" aria-label="Open cart" class="relative p-2 rounded-md text-gray-600 hover:bg-gray-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+              <span id="cart-count" class="absolute -top-1 -right-1 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-yellow-500 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+       <div id="mobile-menu" class="md:hidden hidden border-t">
+        <div class="px-6 pt-4 pb-6 space-y-3">
+          <a href="index.html" class="block text-gray-700">Home</a>
+          <a href="products.html" class="block text-gray-700">Products</a>
+          <a href="about.html" class="block text-gray-700">About</a>
+          <a href="contact.html" class="block text-gray-700">Contact</a>
+        </div>
+         <!-- Cart button -->
+          <div class="flex md:hidden items-center gap-4 px-2">
+            <button id="cart-button" aria-label="Open cart" class="relative p-2 rounded-md text-gray-600 hover:bg-gray-100">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+              <span id="cart-count" class="absolute -top-1 -right-1 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-yellow-500 rounded-full">0</span>
+            </button>
+          </div>
+      </div>
+    </header>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 px-4">
+      <div class="w-full max-w-2xl rounded bg-white shadow-lg p-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold">Your Cart</h3>
+          <button id="cart-close" class="text-gray-600 hover:text-gray-800">Close</button>
+        </div>
+        <div id="cart-contents" class="mt-4">
+          <p class="text-gray-600">Your cart is empty.</p>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <div id="cart-total" class="font-bold">Total: GHS 0.00</div>
+          <div class="flex gap-3">
+            <button id="cart-checkout" class="rounded bg-brand px-4 py-2 font-semibold text-black">Checkout</button>
+            <button id="cart-clear" class="rounded border px-4 py-2 text-gray-700">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="mx-auto max-w-7xl px-6 py-12 flex-grow">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <h1 class="text-2xl font-bold">Our Products</h1>
+        <div class="flex flex-col md:flex-row gap-3">
+          <input id="search" type="search" placeholder="Search products" class="rounded border px-3 py-2" />
+          <select id="category-filter" class="rounded border px-3 py-2">
+            <option value="">All categories</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="products-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </main>
+
+    <footer class="bg-black text-white text-center py-6">
+      <p>© 2025 Accra Phone Hub</p>
+    </footer>
+
+    <script src="assets/js/site.js"></script>
+    <script>
+      // initialize products list on this page
+      document.addEventListener('DOMContentLoaded', () => {
+        window.renderProductsGrid('#products-grid');
+        window.populateCategoryFilter('#category-filter');
+        document.querySelector('#search').addEventListener('input', (e) => {
+          window.renderProductsGrid('#products-grid', e.target.value, document.querySelector('#category-filter').value);
+        });
+        document.querySelector('#category-filter').addEventListener('change', (e) => {
+          window.renderProductsGrid('#products-grid', document.querySelector('#search').value, e.target.value);
+        });
+      });
+    </script>
+  </body>
+</html>

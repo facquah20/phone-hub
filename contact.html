@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — Accra Phone Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+    <header class="bg-white shadow-sm">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex items-center justify-between py-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <!-- <img src="https://images.unsplash.com/photo-1510557880182-3be3c7c5d1c3?q=80&w=64&auto=format&fit=crop&ixlib=rb-4.0.3&s=0c3b1d6ecb7b3de02e0f3c5f6e0a2a2a" alt="logo" class="h-8 w-8 rounded-md object-cover"/> -->
+            <span class="text-lg font-bold">Accra Phone Hub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-6 py-12 flex-grow">
+      <h1 class="text-2xl font-bold">Contact Us</h1>
+      <p class="mt-2 text-gray-600">Questions about a product or order? Send us a message and we'll reply within 24 hours.</p>
+
+      <form id="contact-form" class="mt-6 grid gap-4">
+        <input id="name" type="text" placeholder="Your name" class="rounded border px-3 py-2" required />
+        <input id="email" type="email" placeholder="Your email" class="rounded border px-3 py-2" required />
+        <textarea id="message" rows="6" placeholder="How can we help?" class="rounded border px-3 py-2" required></textarea>
+        <div>
+          <button type="submit" class="rounded bg-brand px-4 py-2 font-semibold border border-gray-500">Send Message</button>
+        </div>
+      </form>
+
+      <div id="contact-result" class="mt-4"></div>
+    </main>
+
+    <footer class="bg-black text-white text-center py-6">
+      <p>© 2025 Accra Phone Hub</p>
+    </footer>
+
+    <script src="assets/js/site.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('#contact-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.querySelector('#name').value.trim();
+          const email = document.querySelector('#email').value.trim();
+          const message = document.querySelector('#message').value.trim();
+          if (!name || !email || !message) {
+            document.querySelector('#contact-result').textContent = 'Please complete all fields.';
+            return;
+          }
+          document.querySelector('#contact-result').innerHTML = '<div class="rounded bg-green-50 p-4 text-green-800">Thanks, we\'ll get back to you soon.</div>';
+          e.target.reset();
+        });
+      });
+    </script>
+  </body>
+</html>
